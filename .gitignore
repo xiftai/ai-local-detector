@@ -1,33 +1,33 @@
-# Vera local working context
-.agent-work/handoffs/
-.agent-work/prs/
-.agent-work/reviews/
-.agent-work/traces/
-.agent-work/source-docs/*
-!.agent-work/source-docs/README.md
+# Local AI Text Checker
 
-# Local OpenCode config and agents
-.opencode/agents/
-opencode.local.jsonc
-*.local.jsonc
+Exclude virtual environments, local model files, configuration secrets, and other unnecessary files.
 
-# Local env/secrets
-.env
-.env.*
-*.pem
-*.key
-id_rsa
-id_ed25519
-auth.json
-
-# Local Python/Node/browser artifacts
+```text
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
 .venv/
 venv/
-__pycache__/
-.pytest_cache/
-.ruff_cache/
-node_modules/
-web-ext-artifacts/
-*.xpi
+ENV/
+
+# Environments
+.env
+.venv
+env/
+venv/
+env.bak/
+venv.bak/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local/Generated
+*.log
+*.tmp
+*.swp
+.vscode/
+.idea/
 
 .agent-work
