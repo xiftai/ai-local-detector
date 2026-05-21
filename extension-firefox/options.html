@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Extension Options</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    .form-group { margin-bottom: 15px; }
+    label { display: block; margin-bottom: 5px; }
+    input[type="text"] { width: 300px; padding: 5px; }
+    button { padding: 5px 15px; cursor: pointer; }
+    #status { margin-top: 10px; font-size: 0.9em; }
+    .error { color: red; }
+    .success { color: green; }
+  </style>
+</head>
+<body>
+  <h1>Extension Options</h1>
+  <div class="form-group">
+    <label for="backendUrl">Backend URL:</label>
+    <input type="text" id="backendUrl" placeholder="http://127.0.0.1:8765">
+  </div>
+  <button id="saveBtn">Save</button>
+  <div id="status"></div>
+
+  <script src="options.js"></script>
+</body>
+</html>

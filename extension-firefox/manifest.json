@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Local AI Text Checker",
+  "version": "1.0.0",
+  "description": "Check selected text for AI-likelihood locally.",
+  "permissions": [
+    "contextMenus",
+    "notifications",
+    "storage",
+    "permissions"
+  ],
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  }
+}

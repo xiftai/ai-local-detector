@@ -1,25 +1,27 @@
-# Firefox Extension - Local AI Text Checker
+# Local AI Text Checker (Firefox Extension)
 
-A minimal Firefox WebExtension that allows users to check the AI-likelihood of selected text via a right-click context menu.
-
-## Features
-
-- **Context Menu**: Right-click selected text to trigger a check.
-- **Options Page**: Configure the backend URL.
-- **Notifications**: Receive results or error messages directly in the browser.
-- **Privacy-Focused**: No selected text is stored or transmitted to third-party services.
-
-## Installation (Temporary)
+## Installation
 
 1. Open Firefox and navigate to `about:debugging`.
-2. Click "This Firefox" in the left sidebar.
+2. Click on "This Firefox" in the left sidebar.
 3. Click "Load Temporary Add-on...".
-4. Navigate to the `extension-firefox/` directory and select `manifest.json`.
+4. Select the `manifest.json` file from the `extension-firefox/` directory.
 
 ## Configuration
 
-Open the extension options to set your backend URL (defaults to `http://127.0.0.1:8765`).
+1. Right-click anywhere in the extension bar or access the options page.
+2. Enter your local backend URL (e.g., `http://127.0.0.1:8765`).
+3. Click **Save**. This will also request permissions to communicate with that URL.
 
-## Privacy Notice
+## Usage
 
-This extension does not store selected text and only communicates with the backend URL you provide. It does not request broad host permissions.
+1. Highlight any text on a webpage.
+2. Right-click the selected text.
+3. Select **Check AI likelihood locally**.
+4. A notification will appear with the results.
+
+## Security & Privacy
+
+- This extension does not store your selected text.
+- It only communicates with the backend URL you configure.
+- It uses local notifications to display results.
