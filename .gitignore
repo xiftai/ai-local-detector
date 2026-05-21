@@ -1,0 +1,33 @@
+# Vera local working context
+.agent-work/handoffs/
+.agent-work/prs/
+.agent-work/reviews/
+.agent-work/traces/
+.agent-work/source-docs/*
+!.agent-work/source-docs/README.md
+
+# Local OpenCode config and agents
+.opencode/agents/
+opencode.local.jsonc
+*.local.jsonc
+
+# Local env/secrets
+.env
+.env.*
+*.pem
+*.key
+id_rsa
+id_ed25519
+auth.json
+
+# Local Python/Node/browser artifacts
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+node_modules/
+web-ext-artifacts/
+*.xpi
+
+.agent-work
