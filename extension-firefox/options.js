@@ -32,14 +32,14 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       if (granted) {
         await browser.storage.local.set({ backendUrl: url });
-        status.textContent = 'Success: Backend URL saved and permissions granted.';
+        status.textContent = 'Success: Backend URL saved.';
         status.className = 'success';
       } else {
-        status.textContent = 'Error: Permission denied. Please allow access to the backend URL.';
+        status.textContent = 'Error: Permission denied.';
         status.className = 'error';
       }
     } catch (e) {
-      status.textContent = `Error: ${e.message}`;
+      status.textContent = 'Error: Invalid URL.';
       status.className = 'error';
     }
   });

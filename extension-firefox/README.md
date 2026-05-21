@@ -9,7 +9,7 @@
 
 ## Configuration
 
-1. Right-click anywhere in the extension bar or access the options page.
+1. Access the extension options page (via the extension menu or by navigating to `about:addons`).
 2. Enter your local backend URL (e.g., `http://127.0.0.1:8765`).
 3. Click **Save**. This will also request permissions to communicate with that URL.
 
@@ -25,3 +25,4 @@
 - This extension does not store your selected text.
 - It only communicates with the backend URL you configure.
 - It uses local notifications to display results.
+- By default, the setup is local-only. Selected text is sent only to the backend URL configured by the user.

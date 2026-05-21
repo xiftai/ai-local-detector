@@ -79,7 +79,7 @@ Text:
             raise HTTPException(status_code=503, detail="llama.cpp service unavailable")
 
         if response.status_code != 200:
-            raise HTTPException(status_code=503, detail=f"llama.cpp returned error: {response.status_code}")
+            raise HTTPException(status_code=503, detail="llama.cpp service unavailable")
 
         try:
             data = response.json()
@@ -92,8 +92,8 @@ Text:
                 content_str = content_str.split("```")[1].strip()
                 
             model_json = json.loads(content_str)
-        except (json.JSONDecodeError, KeyError, IndexError) as e:
-            raise HTTPException(status_code=502, detail=f"Failed to parse llama.cpp response: {str(e)}")
+        except (json.JSONDecodeError, KeyError, IndexError):
+            raise HTTPException(status_code=502, detail="llama.cpp returned invalid response")
 
     # Normalize and validate response
     try:
@@ -103,5 +103,5 @@ Text:
         # Validate against Pydantic model to ensure schema compliance
         validated_response = DetectResponse(**model_json)
         return validated_response
-    except Exception as e:
-        raise HTTPException(status_code=502, detail=f"Model response normalization failed: {str(e)}")
+    except Exception:
+        raise HTTPException(status_code=502, detail="llama.cpp returned invalid response")

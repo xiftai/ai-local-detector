@@ -25,7 +25,7 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
     }
 
     try {
- const cleanBackendUrl = backendUrl.endsWith('/') ? backendUrl.slice(0, -1) : backendUrl;
+      const cleanBackendUrl = backendUrl.endsWith('/') ? backendUrl.slice(0, -1) : backendUrl;
       const response = await fetch(`${cleanBackendUrl}/detect`, {
         method: "POST",
         headers: {
@@ -35,7 +35,8 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
       });
 
       if (!response.ok) {
-        throw new Error(`Backend responded with status ${response.status}`);
+        // Handle specific status codes if needed, or just general error
+        throw new Error(`Status ${response.status}`);
       }
 
       const result = await response.json();
@@ -51,8 +52,8 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
       chrome.notifications.create({
         type: "basic",
         iconUrl: "about:blank",
-        title: "Connection Error",
-        message: "Failed to connect to the backend."
+        title: "Local AI Text Checker error",
+        message: "Backend unavailable or invalid response."
       });
     }
   }

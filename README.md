@@ -9,6 +9,7 @@ This tool is designed to be entirely local.
 - **No telemetry** or tracking is implemented.
 - **No selected text is stored** or persisted.
 - All analysis happens on your own machine.
+- **By default, the setup is local-only. Selected text is sent only to the backend URL configured by the user.**
 
 ## ⚠️ Important Disclaimer
 
@@ -21,6 +22,10 @@ This tool provides a likelihood estimate and should not be used for academic pun
 ### Prerequisites
 
 1. **llama.cpp**: You must have a local llama.cpp server running with an OpenAI-compatible endpoint.
+   - Example startup:
+     ```bash
+     ./llama-server -m /path/to/your/model.gguf --port 8080
+     ```
    - Default URL: `http://127.0.0.1:8080`
    - The server must support the `/v1/chat/completions` endpoint.
 
@@ -36,19 +41,30 @@ python -m venv .venv
 source .venv/bin/activate  # On Windows use .venv\Scripts\activate
 pip install -r requirements.txt
 # Run the backend
-LLAMA_CPP_BASE_URL=http://127.0.0.1:8080 uvicorn main:app --host 127.0.0.1 --port 8765
+uvicorn main:app --host 127.0.0.1 --port 8765
 ```
 
 #### 2. Firefox Extension Setup
 
 1. Open Firefox and navigate to `about:debugging`.
-2. Click "This Firefox" or "My Add-ons".
+2. Click "This Firefox" in the left sidebar.
 3. Click "Load Temporary Add-on...".
 4. Select the `manifest.json` file inside the `extension-firefox/` directory.
-5. Open the extension options to configure your backend URL (defaults to `http://127.0.0.1:8765`).
+5. Open the extension options to configure your backend URL (e.g., `http://127.0.0.1:8765`).
+
+### 🧪 Manual Verification (E2E Test)
+
+1. Ensure `llama-server` is running.
+2. Ensure the FastAPI backend is running.
+3. Ensure the Firefox extension is loaded.
+4. Go to any webpage and highlight some text.
+5. Right-click the selected text and select **Check AI likelihood locally**.
+6. Verify that a browser notification appears with the result and the disclaimer.
 
 ## 🛠️ Project Structure
 
 - `backend/`: FastAPI server implementation.
 - `extension-firefox/`: Firefox WebExtension implementation.
 - `README.md`: Project overview and setup instructions.
+- `backend/README.md`: Backend specific documentation.
+- `extension-firefox/README.md`: Extension specific documentation.
